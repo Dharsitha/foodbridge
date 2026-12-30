@@ -1,18 +1,34 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const API = "http://127.0.0.1:8000/api/posts/";
 
 export default function App() {
   const [posts, setPosts] = useState([]);
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const data = new FormData(event.target);
-    const post = Object.fromEntries(data);
-    setPosts([...posts, { ...post, id: Date.now(), claimed: false }]);
-    event.target.reset();
+  async function loadPosts() {
+    const response = await fetch(API);
+    setPosts(await response.json());
   }
 
-  function claim(id) {
-    setPosts(posts.map(p => (p.id === id ? { ...p, claimed: true } : p)));
+  useEffect(() => {
+    loadPosts();
+  }, []);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    await fetch(API, { method: "POST", body: new FormData(form) });
+    form.reset();
+    loadPosts();
+  }
+
+  async function claim(id) {
+    await fetch(`${API}${id}/`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ claimed: true }),
+    });
+    loadPosts();
   }
 
   return (
