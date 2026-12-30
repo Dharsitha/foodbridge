@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Food - FoodBridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Donate Food</h1>
+  </header>
+  <main>
+    <form id="donateForm">
+      <input id="food" placeholder="Food name" required>
+      <input id="quantity" type="number" min="1" placeholder="Number of servings" required>
+      <input id="location" placeholder="Pickup location" required>
+      <button type="submit">Post Food</button>
+    </form>
+    <ul id="list"></ul>
+    <a href="index.html">Back to home</a>
+  </main>
+  <script src="donate.js"></script>
+</body>
+</html>
