@@ -128,4 +128,9 @@ MAILERS = {
 INSTALLED_APPS += ["rest_framework", "corsheaders", "food"]
 MIDDLEWARE.insert(0, "corsheaders.middleware.CorsMiddleware")
 CORS_ALLOWED_ORIGINS = ["http://localhost:5173"]
+INSTALLED_APPS += ["rest_framework.authtoken"]
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.TokenAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+}
 
